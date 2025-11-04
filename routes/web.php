@@ -14,8 +14,10 @@ Route::get('/', function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
+    // User Management
     Route::get('user', App\Livewire\User\Index::class)->name('user.index');
     Route::get('user/create', App\Livewire\User\Create::class)->name('user.create');
+    Route::get('user/{id}/edit', App\Livewire\User\Edit::class)->name('user.edit');
 });
 
 Route::middleware(['auth'])->group(function () {

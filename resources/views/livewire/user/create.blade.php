@@ -16,18 +16,20 @@
         </flux:field>
         <flux:field class="mb-4">
             <flux:label>Password</flux:label>
-            <flux:input wire:model="password" type="password">
+            <flux:input wire:model="password" :type="$show['password'] ? 'text' : 'password'">
                 <x-slot name="iconTrailing">
-                    <flux:button size="sm" variant="subtle" icon="eye" class="-mr-1" />
+                    <flux:button size="sm" variant="subtle" icon="eye" class="-mr-1"
+                        wire:click="toggle('password')" />
                 </x-slot>
             </flux:input>
             <flux:error name="password" />
         </flux:field>
         <flux:field class="mb-4">
             <flux:label>Confirm Password</flux:label>
-            <flux:input wire:model="password_confirmation" type="password">
+            <flux:input wire:model="password_confirmation" :type="$show['password_confirmation'] ? 'text' : 'password'">
                 <x-slot name="iconTrailing">
-                    <flux:button size="sm" variant="subtle" icon="eye" class="-mr-1" />
+                    <flux:button size="sm" variant="subtle" icon="eye" class="-mr-1"
+                        wire:click="toggle('password_confirmation')" />
                 </x-slot>
             </flux:input>
             <flux:error name="password_confirmation" />

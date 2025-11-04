@@ -20,6 +20,16 @@ class Create extends Component
     #[Rule('required')]
     public $password_confirmation;
 
+    public $show = [
+        'password' => false,
+        'password_confirmation' => false,
+    ];
+
+    public function toggle($field)
+    {
+        $this->show[$field] = !$this->show[$field];
+    }
+
     public function store()
     {
         $this->validate();

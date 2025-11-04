@@ -13,4 +13,6 @@
             </x-slot>
         </flux:callout>
     @endif
+
+    <livewire:user-table />
 </div>
